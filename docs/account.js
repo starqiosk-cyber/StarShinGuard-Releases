@@ -84,15 +84,32 @@ async function showDashboard(username) {
   for (const license of data.licenses || []) {
     const row = document.createElement('div');
     row.className = 'license-row';
-    const id = document.createElement('span');
-    id.textContent = `License ${String(license.license_id).slice(0, 8).toUpperCase()}`;
+    const details = document.createElement('div');
+    details.className = 'license-details';
+    const code = document.createElement('code');
+    code.textContent = license.license_code || `License ${String(license.license_id).slice(0, 8).toUpperCase()}`;
     const status = document.createElement('span');
     status.className = `license-state${license.status === 'used' ? ' used' : ''}`;
     status.textContent = license.status;
-    row.append(id, status);
+    details.append(code, status);
+    row.append(details);
+    if (license.license_code) {
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'button button-quiet license-copy';
+      copy.textContent = 'Copy code';
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(license.license_code);
+          copy.textContent = 'Copied';
+          setTimeout(() => { copy.textContent = 'Copy code'; }, 1400);
+        } catch { setMessage(dashboardMessage, 'Could not copy code. Select and copy it manually.', true); }
+      });
+      row.append(copy);
+    }
     list.append(row);
   }
-  setMessage(dashboardMessage, `${list.childElementCount} license${list.childElementCount === 1 ? '' : 's'} assigned.`, false);
+  setMessage(dashboardMessage, `${list.childElementCount} license${list.childElementCount === 1 ? '' : 's'} assigned. Select Copy code to activate one on your device.`, false);
 }
 
 async function downloadInstaller() {
