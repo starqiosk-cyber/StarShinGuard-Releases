@@ -20,7 +20,7 @@ function setMode(mode) {
   document.querySelector('#register-tab').classList.toggle('is-active', mode === 'register');
   document.querySelector('#submit-button').textContent = mode === 'login' ? 'Sign in' : 'Create account';
   document.querySelector('#password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
-  setMessage(authMessage, mode === 'register' ? 'Choose a username. You can sign in after the issuer assigns an unused license to it.' : '', false);
+  setMessage(authMessage, mode === 'register' ? 'Choose a username. You can sign in after a license is assigned to it.' : '', false);
 }
 
 function setMessage(element, message, error) {
@@ -55,7 +55,7 @@ async function submitAccountForm(event) {
       setMessage(authMessage, 'Creating your account…', false);
       await requestFunction('register-starshinguard-account', { username, password });
       setMode('login');
-      setMessage(authMessage, 'Account created. Sign in after an unused license is assigned to your username.', false);
+      setMessage(authMessage, 'Account created. Sign in after a license is assigned to your username.', false);
       return;
     }
     setMessage(authMessage, 'Signing in…', false);
@@ -157,7 +157,8 @@ function logout() {
 function readableError(code) {
   const messages = {
     no_licenses_assigned: 'No license is assigned to that username. Contact the license issuer.',
-    no_available_licenses: 'No unused licenses remain on this account. Contact the license issuer to add one before signing in.',
+    no_licenses_assigned: 'No license is assigned to this account yet. Contact the license issuer.',
+    no_available_licenses: 'No license is assigned to this account yet. Contact the license issuer.',
     username_taken: 'That username is already registered.',
     username_taken_or_unavailable: 'That username is already registered or unavailable.',
     invalid_credentials_format: 'Check the username and use a password with at least 10 characters.',
