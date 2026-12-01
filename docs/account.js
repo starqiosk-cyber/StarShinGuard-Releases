@@ -1,7 +1,6 @@
 const config = window.STARSHINGUARD_CONFIG || {};
 const baseUrl = (config.supabaseUrl || '').replace(/\/$/, '');
 const publicKey = config.publishableKey || '';
-const syntheticDomain = '@accounts.starshinguard.invalid';
 const state = { mode: 'login', session: null };
 const form = document.querySelector('#account-form');
 const authPanel = document.querySelector('#auth-panel');
@@ -57,16 +56,18 @@ async function submitAccountForm(event) {
       await requestFunction('register-starshinguard-account', { username, password });
     }
     setMessage(authMessage, 'Signing in…', false);
-    const response = await fetch(`${baseUrl}/auth/v1/token?grant_type=password`, {
-      method: 'POST',
-      headers: { apikey: publicKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: `${username}${syntheticDomain}`, password }),
-    });
-    const session = await response.json().catch(() => ({}));
-    if (!response.ok || !session.access_token) throw new Error(state.mode === 'register' ? 'Account created, but sign-in failed. Try signing in.' : 'Username or password was not accepted.');
+    let session;
+    try {
+      session = await requestFunction('starshinguard-account-login', { username, password });
+    } catch (error) {
+      if (state.mode === 'register') throw new Error('Account created. ' + readableError(error.message));
+      throw error;
+    }
+    if (!session.access_token) throw new Error('invalid_credentials');
     state.session = session;
     await showDashboard(username);
   } catch (error) {
+    state.session = null;
     setMessage(authMessage, readableError(error.message), true);
   } finally { submit.disabled = false; }
 }
@@ -137,10 +138,12 @@ function logout() {
 function readableError(code) {
   const messages = {
     no_licenses_assigned: 'No license is assigned to that username. Contact the license issuer.',
+    no_available_licenses: 'No unused licenses remain on this account. Contact the license issuer to add one before signing in.',
     username_taken: 'That username is already registered.',
     username_taken_or_unavailable: 'That username is already registered or unavailable.',
     invalid_credentials_format: 'Check the username and use a password with at least 10 characters.',
     license_required: 'This account has no assigned licenses. Contact the license issuer.',
+    invalid_credentials: 'Username or password was not accepted.',
     installer_unavailable: 'The installer is not available yet. Please try again later.',
     download_integrity_failed: 'The installer download did not pass its integrity check. Retry the download.',
   };
