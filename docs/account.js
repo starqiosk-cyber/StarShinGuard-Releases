@@ -20,7 +20,7 @@ function setMode(mode) {
   document.querySelector('#register-tab').classList.toggle('is-active', mode === 'register');
   document.querySelector('#submit-button').textContent = mode === 'login' ? 'Sign in' : 'Create account';
   document.querySelector('#password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
-  setMessage(authMessage, mode === 'register' ? 'Use the username your license issuer assigned to you.' : '', false);
+  setMessage(authMessage, mode === 'register' ? 'Choose a username. You can sign in after the issuer assigns an unused license to it.' : '', false);
 }
 
 function setMessage(element, message, error) {
@@ -54,13 +54,15 @@ async function submitAccountForm(event) {
     if (state.mode === 'register') {
       setMessage(authMessage, 'Creating your account…', false);
       await requestFunction('register-starshinguard-account', { username, password });
+      setMode('login');
+      setMessage(authMessage, 'Account created. Sign in after an unused license is assigned to your username.', false);
+      return;
     }
     setMessage(authMessage, 'Signing in…', false);
     let session;
     try {
       session = await requestFunction('starshinguard-account-login', { username, password });
     } catch (error) {
-      if (state.mode === 'register') throw new Error('Account created. ' + readableError(error.message));
       throw error;
     }
     if (!session.access_token) throw new Error('invalid_credentials');
