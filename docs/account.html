@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b08">
+  <title>Account | StarShinGuard</title>
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/starqiosk-cyber/StarShinGuard-Releases@c9705e2f419de3b2bc5ae45e34c1f705ce815dd2/assets/starshinguard.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="account.css">
+  <script src="account-config.js"></script>
+  <script src="account.js" defer></script>
+</head>
+<body>
+  <header class="site-header account-header">
+    <a class="brand" href="index.html"><img src="https://cdn.jsdelivr.net/gh/starqiosk-cyber/StarShinGuard-Releases@c9705e2f419de3b2bc5ae45e34c1f705ce815dd2/assets/starshinguard-logo.png" alt="" width="42" height="42"><span>StarShinGuard</span></a>
+    <a class="nav-download" href="index.html">Home</a>
+  </header>
+  <main class="account-wrap">
+    <div class="eyebrow">STARSHINGUARD ACCOUNT</div>
+    <h1>Sign in to<br><span>your account.</span></h1>
+    <p class="account-intro">Register with the username assigned to your licenses, then view your license status and access the installer.</p>
+    <section class="account-card" id="auth-panel">
+      <div class="account-tabs" role="tablist">
+        <button type="button" class="account-tab is-active" id="login-tab">Sign in</button>
+        <button type="button" class="account-tab" id="register-tab">Create account</button>
+      </div>
+      <form id="account-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required>
+        <button class="button button-primary account-submit" id="submit-button" type="submit">Sign in</button>
+        <p class="account-message" id="auth-message" role="status"></p>
+      </form>
+      <p class="account-footnote">No email is collected. Password recovery is unavailable, so keep your password safe.</p>
+    </section>
+    <section class="account-card account-dashboard" id="dashboard" hidden>
+      <div class="dashboard-heading"><div><div class="eyebrow">SIGNED IN AS</div><h2 id="account-name"></h2></div><button class="button button-quiet" type="button" id="logout-button">Sign out</button></div>
+      <div class="license-heading"><div><h2>Your licenses</h2><p>Only licenses assigned to this username appear here.</p></div><button class="button button-primary" type="button" id="download-button">Get installer</button></div>
+      <p class="account-message" id="dashboard-message" role="status"></p>
+      <div class="license-list" id="license-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer account-footer"><span>StarShinGuard</span><span>License account</span></footer>
+</body>
+</html>
