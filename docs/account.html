@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -7,20 +7,41 @@
   <title>Account | StarShinGuard</title>
   <link rel="icon" href="https://cdn.jsdelivr.net/gh/starqiosk-cyber/StarShinGuard-Releases@c9705e2f419de3b2bc5ae45e34c1f705ce815dd2/assets/starshinguard.ico" sizes="any">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="account.css">
-  <script src="account-config.js"></script>
-  <script src="account.js" defer></script>
+  <link rel="stylesheet" href="account.css?v=25">
+  <script src="account-config.js?v=17"></script>
+  <script src="account.js?v=24" defer></script>
 </head>
 <body>
   <header class="site-header account-header">
-    <a class="brand" href="index.html"><img src="https://cdn.jsdelivr.net/gh/starqiosk-cyber/StarShinGuard-Releases@c9705e2f419de3b2bc5ae45e34c1f705ce815dd2/assets/starshinguard-logo.png" alt="" width="42" height="42"><span>StarShinGuard</span></a>
-    <a class="nav-download" href="index.html">Home</a>
+    <a class="brand" href="/"><img src="https://cdn.jsdelivr.net/gh/starqiosk-cyber/StarShinGuard-Releases@c9705e2f419de3b2bc5ae45e34c1f705ce815dd2/assets/starshinguard-logo.png" alt="" width="42" height="42"><span>StarShinGuard</span></a>
+    <a class="nav-download" href="/">Home</a>
   </header>
   <main class="account-wrap">
-    <div class="eyebrow">STARSHINGUARD ACCOUNT</div>
-    <h1>Sign in to<br><span>your account.</span></h1>
-    <p class="account-intro">Choose a username to register. Sign in after a license is assigned; used codes remain available for their already activated device.</p>
-    <section class="account-card" id="auth-panel">
+    <dialog id="checkout-modal" aria-labelledby="checkout-modal-title">
+      <div class="checkout-modal-head"><div><div class="eyebrow">STARSHINGUARD</div><h2 id="checkout-modal-title">Get your license</h2><p id="checkout-modal-description">Complete your purchase to access your account.</p></div><button type="button" id="checkout-modal-close" class="checkout-modal-close" aria-label="Close payment window">&times;</button></div>
+      <div id="checkout-modal-body"></div>
+    </dialog>
+    <dialog id="checkout-confirm" aria-labelledby="checkout-confirm-title">
+      <h2 id="checkout-confirm-title">Confirm your username</h2>
+      <p>Your licenses will be assigned to <strong id="checkout-confirm-name"></strong>.</p>
+      <p>Is this the correct StarShinGuard username?</p>
+      <form method="dialog" class="purchase-actions"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" value="proceed">Proceed</button></form>
+    </dialog>
+    <section class="checkout-gate" id="checkout-gate" hidden>
+      <div class="eyebrow">ACCOUNT VERIFIED</div>
+      <h1>Get your license</h1>
+      <p>Choose a package to activate your StarShinGuard account.</p>
+      <p>Account: <strong id="checkout-account-name"></strong></p>
+      <div id="checkout-gate-panel"></div>
+      <button class="button button-quiet" id="checkout-signout" type="button">Sign out</button>
+    </section>
+    <section class="account-loading" id="account-loading" aria-live="polite">Checking your saved sessionâ€¦</section>
+    <section class="account-card auth-card" id="auth-panel" hidden>
+      <div class="account-intro-block" id="auth-intro">
+        <div class="eyebrow">STARSHINGUARD ACCOUNT</div>
+        <h1>Sign in to<br><span>your account.</span></h1>
+        <p class="account-intro">Access your licenses and installer.</p>
+      </div>
       <div class="account-tabs" role="tablist">
         <button type="button" class="account-tab is-active" id="login-tab">Sign in</button>
         <button type="button" class="account-tab" id="register-tab">Create account</button>
@@ -29,19 +50,96 @@
         <label for="username">Username</label>
         <input id="username" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required>
         <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="1" maxlength="128" required>
         <button class="button button-primary account-submit" id="submit-button" type="submit">Sign in</button>
         <p class="account-message" id="auth-message" role="status"></p>
       </form>
+      <button class="button button-quiet resume-checkout" type="button" id="resume-checkout" hidden>Resume payment</button>
+      <section class="auth-payment-help" id="auth-payment-help" hidden aria-labelledby="auth-payment-title">
+        <div class="auth-payment-copy"><div class="eyebrow">NO LICENSE ASSIGNED</div><h2 id="auth-payment-title">Get a license</h2><p>Scan the Binance Pay QR, then send your username and payment confirmation to the license issuer. Your license is assigned after payment is confirmed.</p></div>
+        <a class="auth-payment-qr-link qr-logo-frame" href="https://cdn.jsdelivr.net/gh/starqiosk-cyber/StarShinGuard-Releases@6c8f34af683a636a23a577a5e0e3d81161d6fe99/assets/binance-payment-qr.png" target="_blank" rel="noopener noreferrer" aria-label="Open Binance Pay QR image"><img class="auth-payment-qr" src="https://cdn.jsdelivr.net/gh/starqiosk-cyber/StarShinGuard-Releases@6c8f34af683a636a23a577a5e0e3d81161d6fe99/assets/binance-payment-qr.png" alt="Scan this StarShinGuard Binance Pay QR code"><span class="qr-binance-center" aria-hidden="true"><img src="assets/binance-mark.png" alt=""></span></a>
+      </section>
       <p class="account-footnote">No email is collected. Password recovery is unavailable, so keep your password safe.</p>
     </section>
-    <section class="account-card account-dashboard" id="dashboard" hidden>
-      <div class="dashboard-heading"><div><div class="eyebrow">SIGNED IN AS</div><h2 id="account-name"></h2></div><button class="button button-quiet" type="button" id="logout-button">Sign out</button></div>
-      <div class="license-heading"><div><h2>Your licenses</h2><p>Used codes can be reused only on the device already bound to them.</p></div><button class="button button-primary" type="button" id="download-button">Get installer</button></div>
-      <p class="account-message" id="dashboard-message" role="status"></p>
-      <div class="license-list" id="license-list"></div>
+    <section class="dashboard-layout" id="dashboard" hidden>
+      <aside class="dashboard-sidebar" aria-label="Account navigation">
+        <div class="sidebar-brand"><img src="assets/starshinguard-logo.png" alt=""><span>StarShinGuard<small>ACCOUNT PORTAL</small></span></div>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="dashboard-nav">
+          <button type="button" class="dashboard-nav-item is-active" data-view="licenses"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg> Licenses</button>
+          <button type="button" class="dashboard-nav-item" data-view="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4M9 6h6"/></svg> Setup guide</button>
+          <button type="button" class="dashboard-nav-item" data-view="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> My account</button>
+        </nav>
+        <div class="sidebar-account"><span class="account-avatar" aria-hidden="true">S</span><span class="sidebar-username" id="sidebar-username"></span><button class="sidebar-signout" type="button" id="logout-button">Sign out</button></div>
+      </aside>
+      <div class="dashboard-content">
+        <section class="dashboard-view" id="licenses-view">
+          <div class="dashboard-topline"><div><div class="eyebrow">LICENSE CENTER</div><h1>Your licenses</h1><p>View your assigned codes and download the Windows installer.</p></div><div class="dashboard-actions"><button class="button button-quiet" type="button" id="buy-licenses-button" aria-expanded="false" aria-controls="purchase-panel">Buy licenses</button><button class="button button-primary" type="button" id="download-button">Get installer</button></div></div>
+          <p class="account-message" id="dashboard-message" role="status"></p>
+          <div class="download-progress" id="download-progress" hidden>
+            <div class="download-progress-meta"><span id="download-progress-label">Preparing download</span><strong id="download-progress-percent">0%</strong></div>
+            <div class="download-progress-track" id="download-progress-track" role="progressbar" aria-label="Installer download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="download-progress-fill"></span></div>
+          </div>
+          <div class="license-panel"><div class="license-panel-heading"><div><h2>License overview</h2><p>Used codes can be reused only on the device already bound to them.</p></div><span class="license-count" id="license-count">0 licenses</span></div><div class="license-list" id="license-list"></div>
+            <section class="no-license-state" id="no-license-state" hidden aria-labelledby="no-license-title">
+              <div class="payment-copy"><div class="eyebrow">GET STARTED</div><h3 id="no-license-title">No license assigned yet</h3><p>Choose Buy licenses above to select a package and submit your Binance Pay transaction for review.</p>
+              </div>
+              <div class="payment-qr-wrap"><div class="payment-qr-stage qr-logo-frame"><img class="payment-qr" id="payment-qr" src="https://cdn.jsdelivr.net/gh/starqiosk-cyber/StarShinGuard-Releases@6c8f34af683a636a23a577a5e0e3d81161d6fe99/assets/binance-payment-qr.png" alt="Binance Pay receive QR code" hidden><div class="payment-qr-placeholder" id="payment-qr-placeholder">Payment QR will appear here once configured.</div><span class="qr-binance-center" aria-hidden="true"><img src="assets/binance-mark.png" alt=""></span></div><span>Binance Pay | StarShinGuard</span></div>
+            </section>
+          </div>
+          <section class="purchase-panel" id="purchase-panel" hidden aria-labelledby="purchase-title">
+            <div class="purchase-copy" id="manual-purchase"><div class="eyebrow">LICENSE PACKAGES</div><h2 id="purchase-title">Buy licenses</h2><p>Select a package, pay the exact USDT amount using Binance Pay, then submit your transaction number. The issuer reviews your payment before assigning your codes.</p>
+              <div class="purchase-form-grid"><div><label for="purchase-username">StarShinGuard account</label><input id="purchase-username" type="text" readonly aria-readonly="true"></div><div><label for="purchase-quantity">Package</label><select id="purchase-quantity"><option value="3">10 USDT — 1 license + 2 free (3 total)</option><option value="7">20 USDT — 3 licenses + 4 free (7 total)</option></select></div><div><label for="purchase-binance-username">Binance Username</label><input id="purchase-binance-username" type="text" minlength="2" maxlength="64" autocomplete="username" placeholder="Your Binance username"></div><div><label for="purchase-reference-input">Binance transaction number</label><input id="purchase-reference-input" type="text" minlength="6" maxlength="128" autocomplete="off" placeholder="Enter transaction number"></div></div>
+              <div class="purchase-actions"><button class="button button-quiet" type="button" id="submit-purchase-request">Submit payment details</button></div>
+              <p class="payment-hint">Your request appears in the issuerâ€™s License Studio for manual payment verification. Codes are assigned only after approval.</p><p class="purchase-status" id="purchase-status" role="status"></p>
+            </div>
+            <div class="purchase-copy" id="automatic-purchase" hidden>
+              <div class="eyebrow" id="checkout-step-label">CHOOSE YOUR PACKAGE</div><h2 id="checkout-step-title">Choose your licenses</h2>
+              <p id="checkout-step-description">Select a package to continue to Binance Pay.</p>
+              <fieldset class="package-picker" id="checkout-package"><legend>Choose your package</legend>
+                <label class="package-card"><input type="radio" name="checkout-package" value="starter" checked><span class="package-card-content"><span class="package-card-top"><span class="package-name">STARTER</span><span class="package-indicator" aria-hidden="true"></span></span><span class="package-price">10 <small>USDT</small></span><span class="package-description">1 device license <span>+ 2 free</span></span><span class="package-total">3 device licenses total</span></span></label>
+                <label class="package-card"><input type="radio" name="checkout-package" value="bundle"><span class="package-card-content"><span class="package-card-top"><span class="package-name">BUNDLE</span><span class="package-indicator" aria-hidden="true"></span></span><span class="package-price">20 <small>USDT</small></span><span class="package-description">3 device licenses <span>+ 4 free</span></span><span class="package-total">7 device licenses total</span></span></label>
+              </fieldset>
+              <p class="checkout-terms" id="checkout-terms">After creating the order, pay the exact package amount in USDT and submit your transaction ID within 30 minutes. Binance must record the payment after the order is created and no more than 30 minutes before verification. Payments are non-refundable, including incorrect amounts or expired payments.</p>
+              <div class="purchase-actions"><button class="button button-primary" id="checkout-create" type="button">Continue to payment <span aria-hidden="true">→</span></button></div>
+              <section id="checkout-payment" hidden><div class="checkout-payment-summary"><span>AMOUNT TO PAY</span><strong id="checkout-amount"></strong><small id="checkout-instructions"></small></div><label for="checkout-reference">Binance transaction ID</label><input id="checkout-reference" autocomplete="off" maxlength="128" placeholder="Paste your transaction ID"><p class="checkout-field-hint">After paying, copy the transaction ID from Binance Pay.</p><div class="purchase-actions"><button class="button button-primary" id="checkout-verify" type="button">Verify payment</button></div></section>
+              <p class="purchase-status" id="checkout-status" role="status"></p>
+            </div>
+            <section class="checkout-success" id="checkout-success" hidden role="status" aria-live="polite">
+              <div class="checkout-success-icon" aria-hidden="true">✓</div>
+              <div class="eyebrow">PAYMENT CONFIRMED</div><h2>You're all set</h2>
+              <p>Your licenses have been assigned to <strong id="checkout-success-username"></strong>. You can now sign in and view your codes.</p>
+              <button class="button button-primary" id="checkout-go-login" type="button">Continue to sign in</button>
+            </section>
+            <a class="purchase-qr-link qr-logo-frame" id="purchase-qr-link" href="https://cdn.jsdelivr.net/gh/starqiosk-cyber/StarShinGuard-Releases@6c8f34af683a636a23a577a5e0e3d81161d6fe99/assets/binance-payment-qr.png" target="_blank" rel="noopener noreferrer" aria-label="Open Binance Pay QR image"><img src="https://cdn.jsdelivr.net/gh/starqiosk-cyber/StarShinGuard-Releases@6c8f34af683a636a23a577a5e0e3d81161d6fe99/assets/binance-payment-qr.png" alt="Scan this StarShinGuard Binance Pay QR code"><span class="qr-binance-center" aria-hidden="true"><img src="assets/binance-mark.png" alt=""></span></a>
+            <div class="purchase-history"><h3>Your purchase requests</h3><div id="purchase-request-list" aria-live="polite"><p class="payment-hint">Loading requestsâ€¦</p></div></div>
+          </section>
+        </section>
+        <section class="dashboard-view setup-view" id="setup-view" hidden>
+          <div class="dashboard-topline"><div><div class="eyebrow">DEVICE SETUP</div><h1>Setup guide</h1><p>Follow these steps in order to complete StarShinGuard setup.</p></div></div>
+          <div class="setup-prerequisite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg><div><strong>Before you begin</strong><p>USB debugging is required. Factory reset the phone. After it reboots, leave it at the initial setup screen and do not continue setup yet.</p></div></div>
+          <ol class="setup-steps">
+            <li class="setup-step"><div class="setup-illustration"><svg viewBox="0 0 120 88" aria-hidden="true"><rect x="8" y="13" width="57" height="42" rx="4"/><path d="M3 62h68l-7 8H11l-8-8Z"/><rect x="76" y="17" width="25" height="46" rx="5"/><path d="M84 23h9m-6 34h3M65 39h11m-4-4 4 4-4 4"/><path d="M28 30h18m-18 7h12"/></svg></div><div class="setup-step-copy"><span class="setup-step-number">01</span><h2>Connect and install</h2><p>Connect the phone to your PC with USB, then complete the StarShinGuard app installation from the installer.</p></div></li>
+            <li class="setup-step"><div class="setup-illustration"><svg viewBox="0 0 120 88" aria-hidden="true"><rect x="39" y="8" width="42" height="72" rx="8"/><path d="M53 16h14m-9 55h4"/><path d="M60 47V32m-11 9a11 11 0 0 1 22 0M42 39a18 18 0 0 1 36 0"/><path d="M54 49h12"/></svg></div><div class="setup-step-copy"><span class="setup-step-number">02</span><h2>Connect the phone to Wi-Fi</h2><p>After installation succeeds, open Wi-Fi Settings on the phone and connect to your Wi-Fi network.</p></div></li>
+            <li class="setup-step"><div class="setup-illustration"><svg viewBox="0 0 120 88" aria-hidden="true"><rect x="10" y="17" width="62" height="44" rx="4"/><path d="M5 68h72l-7 7H12l-7-7Z"/><rect x="20" y="27" width="34" height="8" rx="2"/><path d="M20 43h19"/><rect x="82" y="25" width="30" height="37" rx="5"/><path d="M89 36h16m-16 8h11"/><path d="m92 54 3 3 7-8"/></svg></div><div class="setup-step-copy"><span class="setup-step-number">03</span><h2>Activate your license</h2><p>On the PC, choose your assigned license from the dropdown and click <strong>Activate</strong>. You do not need to type the code in the mobile app.</p></div></li>
+            <li class="setup-step"><div class="setup-illustration"><svg viewBox="0 0 120 88" aria-hidden="true"><rect x="39" y="6" width="42" height="76" rx="8"/><path d="M53 14h14m-9 60h4"/><path d="M48 31h24m-24 13h24m-24 13h24"/><rect x="63" y="27" width="13" height="8" rx="4"/><rect x="63" y="40" width="13" height="8" rx="4"/><path d="m49 60 4 4 7-8"/><rect x="45" y="66" width="30" height="8" rx="4"/></svg></div><div class="setup-step-copy"><span class="setup-step-number">04</span><h2>Enable app permissions</h2><p>After activation, check the phone. Enable <strong>DNSX</strong> and <strong>Accessibility</strong>, then tap <strong>Hardened</strong> at the bottom of the app.</p></div></li>
+            <li class="setup-step"><div class="setup-illustration"><svg viewBox="0 0 120 88" aria-hidden="true"><rect x="38" y="8" width="44" height="70" rx="8"/><path d="M52 16h16m-9 55h2"/><rect x="47" y="34" width="26" height="19" rx="4"/><path d="m54 44 4 4 8-9"/><path d="M47 60h26"/></svg></div><div class="setup-step-copy"><span class="setup-step-number">05</span><h2>Tap Hide</h2><p>When the app indicates setup is complete, tap <strong>Hide</strong>.</p></div></li>
+            <li class="setup-step"><div class="setup-illustration"><svg viewBox="0 0 120 88" aria-hidden="true"><rect x="39" y="8" width="42" height="72" rx="8"/><path d="M53 16h14m-9 55h4"/><path d="M48 42a14 14 0 0 1 24 0"/><path d="M52 46h16"/><path d="M50 31 70 55"/><path d="M91 31v27m-8-8 8 8 8-8"/></svg></div><div class="setup-step-copy"><span class="setup-step-number">06</span><h2>Turn Wi-Fi off</h2><p>Return to the PC, open the phone's Wi-Fi Settings again, and disable Wi-Fi.</p></div></li>
+            <li class="setup-step"><div class="setup-illustration"><svg viewBox="0 0 120 88" aria-hidden="true"><rect x="34" y="7" width="52" height="74" rx="8"/><path d="M50 15h20m-11 59h2"/><circle cx="60" cy="43" r="15"/><path d="M51 43h18m-9-9v18"/><path d="m88 27 5 5 10-11"/></svg></div><div class="setup-step-copy"><span class="setup-step-number">07</span><h2>Finish phone setup</h2><p>Continue the phone's standard initial setup until you reach the home screen. StarShinGuard setup is complete.</p></div></li>
+          </ol>
+          <p class="setup-guide-note">Keep the phone connected to the PC during the installer steps. Follow any prompts shown on the phone.</p>
+        </section>
+        <section class="dashboard-view account-view" id="account-view" hidden>
+          <div class="dashboard-topline"><div><div class="eyebrow">PROFILE</div><h1>My account</h1><p>Manage your StarShinGuard account details.</p></div></div>
+          <div class="profile-panel"><div class="profile-avatar" aria-hidden="true">S</div><div><div class="profile-label">USERNAME</div><h2 id="account-name"></h2><p>Your account is linked to its assigned licenses.</p></div></div>
+          <div class="profile-note"><span class="eyebrow">ACCOUNT SECURITY</span><p>Your password is protected by the account service. Password recovery is unavailable; keep your sign-in details safe.</p></div>
+          <button class="button button-quiet profile-signout" type="button" id="account-logout-button">Sign out</button>
+        </section>
+      </div>
     </section>
   </main>
   <footer class="site-footer account-footer"><span>StarShinGuard</span><span>License account</span></footer>
 </body>
 </html>
+
+
