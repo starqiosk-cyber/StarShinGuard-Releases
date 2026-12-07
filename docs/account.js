@@ -38,6 +38,7 @@ document.querySelector('#checkout-signout').addEventListener('click', logout);
 document.querySelector('#checkout-modal-close').addEventListener('click', () => checkoutModal.close());
 checkoutModal.addEventListener('close', () => {
   document.querySelector('#resume-checkout').hidden = !state.username || checkoutCompleted || Boolean(state.session);
+  document.querySelector('#buy-licenses-button').setAttribute('aria-expanded', 'false');
 });
 document.querySelector('#resume-checkout').addEventListener('click', () => {
   document.querySelector('#checkout-modal-body').append(purchasePanel);
@@ -53,15 +54,24 @@ document.querySelector('#download-button').addEventListener('click', downloadIns
 document.querySelector('#buy-licenses-button').addEventListener('click', () => {
   const button = document.querySelector('#buy-licenses-button');
   const panel = document.querySelector('#purchase-panel');
+  if (automaticCheckout && state.session) {
+    checkoutCompleted = false;
+    document.querySelector('.purchase-history').hidden = true;
+    document.querySelector('#checkout-modal-body').append(panel);
+    panel.hidden = false;
+    restoreCheckout();
+    if (!checkoutModal.open) checkoutModal.showModal();
+    button.setAttribute('aria-expanded', 'true');
+    return;
+  }
   panel.hidden = !panel.hidden;
   button.setAttribute('aria-expanded', String(!panel.hidden));
 });
 document.querySelector('#submit-purchase-request').addEventListener('click', submitPurchaseRequest);
 document.querySelector('#buy-licenses-button').addEventListener('click', () => {
-  if (state.session) {
+  if (state.session && !automaticCheckout) {
     document.querySelector('#purchase-username').value = state.username;
     loadPurchaseRequests();
-    if (automaticCheckout) restoreCheckout();
   }
 });
 
