@@ -57,6 +57,17 @@ h2{font-size:clamp(36px,4.7vw,56px);line-height:1.08;letter-spacing:-.065em;marg
 .steps{border-top:1px solid var(--line)}
 .step{display:grid;grid-template-columns:46px 1fr 24px;gap:14px;align-items:start;padding:20px 2px;border-bottom:1px solid var(--line)}
 .step-index{font:11px var(--mono);color:var(--lime);padding-top:3px}.step h3{font-size:14px;margin:0 0 3px}.step p{font-size:11px;color:var(--muted);margin:0}.step-check{color:#889078;font-size:15px;text-align:right}
+.pricing{padding-block:120px 110px;border-bottom:1px solid var(--line)}
+.pricing-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:34px}
+.pricing-heading h2{margin-bottom:0}.pricing-heading>p{max-width:320px;margin:0;color:var(--muted);font-size:14px}
+.pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pricing-card{display:flex;flex-direction:column;min-height:330px;padding:28px;border:1px solid #343d2d;border-radius:20px;background:#11150f}
+.pricing-card-featured{border-color:#708b36;background:linear-gradient(145deg,#1c2615,#11150f 65%)}
+.pricing-card-top{display:flex;justify-content:space-between;align-items:start;gap:15px}.pricing-card h3{margin:8px 0 0;font-size:19px;letter-spacing:-.04em}.pricing-number{color:#75806a;font:11px var(--mono)}
+.pricing-price{margin-top:25px;font-size:48px;font-weight:800;line-height:1;letter-spacing:-.06em}.pricing-price span{color:#c3cfb8;font-size:13px;letter-spacing:.04em}
+.pricing-total{margin:8px 0 0;color:var(--lime);font-size:13px;font-weight:700}.pricing-card ul{display:grid;gap:7px;margin:24px 0;padding:20px 0 0;border-top:1px solid var(--line);list-style:none;color:#b4beaa;font-size:12px}.pricing-card li:before{content:'✓';margin-right:9px;color:var(--lime)}
+.pricing-card .button{align-self:flex-start;margin-top:auto}.pricing-terms{max-width:850px;margin:20px 0 0;color:#a4ad9b;font-size:12px;line-height:1.7}
+@media(max-width:600px){.pricing{padding-block:75px}.pricing-heading{align-items:start;flex-direction:column;gap:12px}.pricing-grid{grid-template-columns:1fr}.pricing-card{min-height:0;padding:24px}.pricing-card .button{width:100%}}
 .faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px;padding-block:120px}
 .faq-intro h2{font-size:40px;margin-bottom:9px}.faq-list{border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}.faq summary{list-style:none;cursor:pointer;padding:19px 0;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between}.faq summary::-webkit-details-marker{display:none}.faq summary span{width:18px;height:18px;position:relative}.faq summary span:before,.faq summary span:after{content:"";position:absolute;background:var(--lime);top:8px;left:3px;width:12px;height:1px}.faq summary span:after{transform:rotate(90deg);transition:transform .2s}.faq details[open] summary span:after{transform:rotate(0)}.faq details p{font-size:12px;color:var(--muted);max-width:620px;margin:-3px 28px 19px 0}
